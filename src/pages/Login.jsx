@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react' // Add useContext
 import { Link, useNavigate } from 'react-router-dom'
+import { AuthContext } from '../context/AuthContext' // Import context
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
-  
+  const { checkAuth } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const handleLogin = async (e) => {
@@ -16,21 +17,20 @@ export default function Login() {
       const response = await fetch('http://localhost:8080/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include', // <-- CRITICAL: Saves the login cookie!
+        credentials: 'include',
         body: JSON.stringify({ email, password })
       })
       
       const data = await response.json()
       
       if (response.ok) {
-        // Redirect to the home page on success
+        await checkAuth() // <--- Tell the global state to update the user!
         navigate('/') 
       } else {
         setError(data.error || "Login failed")
       }
     } catch (err) {
       setError("Cannot connect to the server.")
-      console.error(err)
     }
   }
 

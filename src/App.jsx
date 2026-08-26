@@ -1,27 +1,28 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Login from './pages/Login'
-import Navbar from './components/navbar'
-import Register from './pages/Register'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import { AuthProvider } from './context/AuthContext'
 import Home from './pages/Home'
 import JobDetails from './pages/JobDetails'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import CreateJob from './pages/CreateJob'
 
 function App() {
   return (
-    <BrowserRouter>
-      {/* The Navbar sits outside the Routes, so it always stays on screen! */}
-      <Navbar />
-      
-      {/* We wrap the routes in a main container so the page content doesn't touch the edges */}
-      <main className="min-h-screen bg-gray-50">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/jobs/:id" element={<JobDetails />} />
-          {/* We will build these two pages next! */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-        </Routes>
-      </main>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <main className="min-h-screen bg-gray-50">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/jobs/:id" element={<JobDetails />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/create-job" element={<CreateJob />} />
+          </Routes>
+        </main>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 
